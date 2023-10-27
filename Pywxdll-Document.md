@@ -1,6 +1,4 @@
-# ```sh
-pip install pywxdll
-```
+# `pip install pywxdll`
 # pywxdll
 
 一个用于基于hook的微信机器人的Python库
