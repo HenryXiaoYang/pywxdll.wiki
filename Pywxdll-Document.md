@@ -5,9 +5,13 @@
 
 # 开始
 
+## 注意一下
+
 请在这个docker环境下运行：https://github.com/ChisBread/wechat-service/
 
-# 简单例子
+这个docker只支持x86芯片，arm芯片无法运行
+
+# 简单小例子
 
 ```python
 import pywxdll
@@ -19,9 +23,26 @@ print(bot.get_contact_list()) # 获取微信通讯录列表并打印
 
 # 如何使用pywxdll
 
+## 开始监听微信消息
+
+监听微信消息，不调用一下的话无法收到消息哦
+
+```python
+start(self)
+```
+
+例子：
+
+```python
+import pywxdll
+
+bot = pywxdll.Pywxdll('127.0.0.1', 5555) # 注意需要在docker环境内运行
+bot.start() # 开始监听微信信息
+```
+
 ## 获取收到的信息
 
-当收到一个消息时，列表bot.msg_list中会被加入一个字典。这个字典中存放了收到的消息，以及其他有用的信息。
+当收到一个消息时，列表```msg_list```中会被加入一个字典。这个字典中存放了收到的消息，以及其他有用的信息。
 
 具体如下：
 
