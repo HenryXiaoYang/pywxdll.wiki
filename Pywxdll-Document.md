@@ -3,11 +3,11 @@
 
 一个用于基于hook的微信机器人的Python库
 
-## 开始
+# 开始
 
 请在这个docker环境下运行：https://github.com/ChisBread/wechat-service/
 
-## 简单例子
+# 简单例子
 
 ```python
 import pywxdll
@@ -17,9 +17,9 @@ bot.start() # 开始监听微信信息
 print(bot.get_contact_list()) # 获取微信通讯录列表并打印
 ```
 
-## 如何使用pywxdll
+# 如何使用pywxdll
 
-### 获取收到的信息
+## 获取收到的信息
 
 当收到一个消息时，列表bot.msg_list中会被加入一个字典。这个字典中存放了收到的消息，以及其他有用的信息。
 
@@ -44,7 +44,7 @@ while True:
         print(bot.msg_list.pop(0)) # pop并打印
 ```
 
-### 发送文本消息
+## 发送文本消息
 
 ```python
 send_txt_msg(self, wxid: str, content: str)
