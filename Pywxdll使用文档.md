@@ -264,3 +264,101 @@ bot = pywxdll.Pywxdll('127.0.0.1',5555)
 bot.start()
 
 print(bot.get_personal_detail(wxid_12345678900000)) # {'big_headimg': 'http://linktobig_headimg', 'cover': 'http://linktocover', 'little_headimg': 'http://linktolittle_headimg', 'signature': '个人签名'}
+```
+
+## 获取微信通讯录
+
+获取微信通讯录用户名字和wxid
+
+```python
+get_contact_list(self)
+```
+
+无参数
+
+返回值: list
+```python
+[
+{'headimg': 'https://linktoheadimg', 'name': '我是群名', 'node': 000000001, 'remarks': '', 'wxcode': '00000000001@chatroom', 'wxid': '12345678901@chatroom'}, 
+{'headimg': 'https://linktoheadimg', 'name': '我是朋友名1', 'node': 000000002, 'remarks': '', 'wxcode': 'friendswxcode1', 'wxid': 'wxid_00000000000001'}, 
+{'headimg': 'https://linktoheadimg', 'name': '我是朋友名2', 'node': 000000003, 'remarks': '', 'wxcode': 'friendswxcode2', 'wxid': 'wxid_00000000000002'}, 
+{'headimg': 'https://linktoheadimg', 'name': '我是朋友名3', 'node': 000000004, 'remarks': '', 'wxcode': 'friendswxcode3', 'wxid': 'wxid_00000000000003'}
+]
+```
+
+例子:
+```python
+import pywxdll
+bot = pywxdll.Pywxdll('127.0.0.1',5555)
+bot.start()
+
+print(bot.get_contact_list()) # 获取微信通讯录用户名字和wxid
+```
+
+## 获取群聊中用户昵称
+
+获取群聊中用户昵称
+
+```python
+get_chatroom_nickname(self, roomid: str, wxid: str)
+```
+参数：
+
+roomid: 群号(以@chatroom结尾)
+
+wxid: wxid(新用户的wxid以wxid_开头 老用户他们可能修改过 现在改不了)
+
+返回值: Dictionary
+```python
+{'nick': '我是群昵称', 'roomid': '0000000001@chatroom', 'wxid': 'wxid_0000000000001'}
+```
+
+例子:
+```python
+import pywxdll
+bot = pywxdll.Pywxdll('127.0.0.1',5555)
+bot.start()
+
+print(bot.get_chatroom_nickname('0000000001@chatroom', 'wxid_0000000000001')) # 获取群聊0000000001@chatroom中用户wxid_0000000000001的昵称
+```
+## 获取朋友昵称
+
+获取朋友昵称
+
+```python
+get_user_nickname(self, wxid: str)
+```
+参数：
+
+wxid: wxid(新用户的wxid以wxid_开头 老用户他们可能修改过 现在改不了)
+
+返回值: Dictionary
+```python
+{'nick': '朋友昵称', 'roomid': 'null', 'wxid': 'wxid_00000000000001'}
+```
+
+例子:
+```python
+import pywxdll
+bot = pywxdll.Pywxdll('127.0.0.1',5555)
+bot.start()
+
+print(bot.get_user_nickname('wxid_0000000000001')) # 获取用户wxid_0000000000001的昵称
+```
+
+## 获取群聊中用户列表
+
+获取群聊中用户列表
+
+```python
+get_chatroom_memberlist(self, roomid: str)
+```
+参数：
+
+roomid: 群号(以@chatroom结尾)
+
+返回值:
+```python
+{'address': 000000001, 'member': ['wxid_0000000000001','wxid_0000000000002'], 'room_id': '0000000001@chatroom'}
+```
+
