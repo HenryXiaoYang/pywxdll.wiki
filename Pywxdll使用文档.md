@@ -297,8 +297,6 @@ print(bot.get_contact_list()) # 获取微信通讯录用户名字和wxid
 
 ## 获取群聊中用户昵称
 
-获取群聊中用户昵称
-
 ```python
 get_chatroom_nickname(self, roomid: str, wxid: str)
 ```
@@ -323,8 +321,6 @@ print(bot.get_chatroom_nickname('0000000001@chatroom', 'wxid_0000000000001')) # 
 ```
 ## 获取朋友昵称
 
-获取朋友昵称
-
 ```python
 get_user_nickname(self, wxid: str)
 ```
@@ -348,8 +344,6 @@ print(bot.get_user_nickname('wxid_0000000000001')) # 获取用户wxid_0000000000
 
 ## 获取群聊中用户列表
 
-获取群聊中用户列表
-
 ```python
 get_chatroom_memberlist(self, roomid: str)
 ```
@@ -362,3 +356,11 @@ roomid: 群号(以@chatroom结尾)
 {'address': 000000001, 'member': ['wxid_0000000000001','wxid_0000000000002'], 'room_id': '0000000001@chatroom'}
 ```
 
+例子:
+```python
+import pywxdll
+bot = pywxdll.Pywxdll('127.0.0.1',5555)
+bot.start()
+
+print(bot.get_chatroom_memberlist('0000000001@chatroom')) # 获取群0000000001@chatroom的成员列表
+```
